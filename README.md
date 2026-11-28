@@ -1,6 +1,12 @@
 🎭 Mehfil Booking Analytics: PostgreSQL + Power BI
 > **PostgreSQL · SQL · Power BI · DAX · Business Analysis**
 > A fictional live-entertainment booking platform: 6 tables · 129,841 bookings · 3,210 shows · 54 venues · 20 SQL business questions · a 3-page interactive Power BI dashboard
+
+⬇️ Download the Power BI report
+	
+Power BI file	`powerbi/Mehfil_Booking_Analytics.pbix` (3 pages, data included)
+Direct download	Click to download the .pbix
+Open with	Power BI Desktop (free, Windows)
 ---
 🖼️ Dashboard Preview
 Click any image to open it full size.
@@ -13,7 +19,9 @@ Page 3: Customers and Content
 Try it live: an interactive web version of the same three pages is in `docs/`. After enabling GitHub Pages (Settings > Pages > Branch `main` > Folder `/docs`), it opens at `https://YOUR-USERNAME.github.io/mehfil-booking-analytics/`.
 ---
 📌 Table of Contents
-Project Overview
+Download the Power BI File
+· Dashboard Preview
+· Project Overview
 Business Problem
 Solution and Workflow
 Dataset
@@ -209,6 +217,7 @@ Bengaluru	19,963,335
 Answer: Delhi-NCR leads with 19.0% of revenue; the top five cities together deliver about 67%. Mumbai has the most bookings (23,804) but is second in revenue, so its mix is more volume than value.
 Q4. Monthly booking trend (24 months, Dec 2023 to Nov 2025)
 Selected months (full 24-row output in `results/q04.txt`):
+
 Month	Bookings	Revenue (₹)
 2024-01	5,522	21,713,953 (peak revenue)
 2024-02	12,202	12,596,158
@@ -442,9 +451,9 @@ psql -d mehfil -f sql/03_business_questions.sql
 ```
 > Load order matters because of foreign keys: `venues` and `events` first, then `customers`, `shows`, `bookings`, `ratings`. `events.csv` stores missing values as the text `NULL`, hence the `NULL 'NULL'` option.
 Part 2: Power BI
-Open `powerbi/Mehfil_Booking_Analytics.pbix` in Power BI Desktop.
-If it asks for the data, go to Home > Transform data > Data source settings and point each table to the `data/` folder, or connect to the `mehfil` PostgreSQL database (Get Data > PostgreSQL database).
-Click Refresh. The headline cards should read Revenue 182.54M, Total Bookings 118,926 and Repeat % 95.79%.
+Download `powerbi/Mehfil_Booking_Analytics.pbix` (on GitHub: open the file page and click Download raw file, or use the direct download link at the top).
+Open it in Power BI Desktop. The data is stored inside the file, so the three pages load without any set-up. The headline cards should read Revenue 182.54M, Total Bookings 118,926 and Repeat % 95.79%.
+To refresh from your own copy of the data: Home > Transform data > Data source settings, point each table to the `data/` folder (or connect to the `mehfil` PostgreSQL database with Get Data > PostgreSQL database), then click Refresh.
 ---
 🛠️ Skills Demonstrated
 `PostgreSQL` · `Joins` · `CTEs` · `Window functions / DISTINCT ON` · `Conditional aggregation (CASE, FILTER)` · `Data validation` · `Power BI` · `DAX measures and calculated columns` · `Data modelling` · `Dashboard design` · `KPI design` · `Business storytelling` · `Stakeholder recommendations`
