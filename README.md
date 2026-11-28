@@ -1,10 +1,16 @@
-🎭 Mehfil Booking Analytics: PostgreSQL + Power BI Dashboard
-> End-to-end booking analysis of a fictional live-entertainment platform: **129,841 bookings · 3,210 shows · 54 venues · 25,000 customers (Dec 2023 to Nov 2025)**. Data validation and 20 business questions in PostgreSQL, and a 3-page interactive Power BI dashboard built on the same data.
-<img src="images/01_overview.png" alt="Mehfil dashboard, page 1: Overview" width="100%">
-<img src="images/02_venues_capacity.png" alt="Mehfil dashboard, page 2: Venues and capacity" width="100%">
-<img src="images/03_customers_content.png" alt="Mehfil dashboard, page 3: Customers and content" width="100%">
-Tools: PostgreSQL · SQL · Power BI Desktop · DAX · Data modelling
-Download the Power BI report: `powerbi/Mehfil_Booking_Analytics.pbix` (3 pages, data included. Open with Power BI Desktop, free on Windows.)
+🎭 Mehfil Booking Analytics: PostgreSQL + Power BI
+> **PostgreSQL · SQL · Power BI · DAX · Business Analysis**
+> A fictional live-entertainment booking platform: 6 tables · 129,841 bookings · 3,210 shows · 54 venues · 20 SQL business questions · a 3-page interactive Power BI dashboard
+---
+🖼️ Dashboard Preview
+Click any image to open it full size.
+Page 1: Overview
+![Mehfil dashboard, page 1: Overview](images/01_overview.png)
+Page 2: Venues and Capacity
+![Mehfil dashboard, page 2: Venues and capacity](images/02_venues_capacity.png)
+Page 3: Customers and Content
+![Mehfil dashboard, page 3: Customers and content](images/03_customers_content.png)
+Try it live: an interactive web version of the same three pages is in `docs/`. After enabling GitHub Pages (Settings > Pages > Branch `main` > Folder `/docs`), it opens at `https://YOUR-USERNAME.github.io/mehfil-booking-analytics/`.
 ---
 📌 Table of Contents
 Project Overview
@@ -112,7 +118,7 @@ Average show occupancy	50.3% (of show capacity)	`Avg Occupancy %`
 The dashboard has three pages. Dropdown slicers sit at the top of each page, and Category and City are synced across pages. Every chart responds to the slicers, and you can also click a bar to cross-filter the other visuals on the page.
 Page 1: Overview
 Business question: how much money do we make, when, from which category and which cities?
-<img src="images/01_overview.png" alt="Page 1: Overview" width="100%">
+![Page 1: Overview](images/01_overview.png)
 Slicers: Year, Category, City
 Cards: Revenue, Total Bookings, Seats Sold, AOV, Cancellation %, Repeat %
 Visual	What it shows	SQL question
@@ -125,7 +131,7 @@ Average booking value by category (column)	Events ₹5,720 against Movies ₹712
 What it tells the business: Movies are 67.5% of bookings but 31.3% of revenue, while Events are 8.9% of bookings and 33.3% of revenue. Revenue peaks in January 2024 (₹21.7M) and bookings peak in July 2025 (13,924).
 Page 2: Venues and Capacity
 Business question: are our venues full, which ones earn the most, and where is inventory leaking?
-<img src="images/02_venues_capacity.png" alt="Page 2: Venues and capacity" width="100%">
+![Page 2: Venues and capacity](images/02_venues_capacity.png)
 Slicers: Venue type, City, Category
 Cards: Show Count, Avg Occupancy %, Overbooked Shows, Overbooked %
 Visual	What it shows	SQL question
@@ -139,7 +145,7 @@ Cancellation % by lead time (column)	1.30% for same-day bookings up to 10.59% fo
 What it tells the business: 336 of 3,210 shows (10.5%) sold more seats than their capacity. Only cinemas run above 50% full, and the top five venues by revenue are not cinemas.
 Page 3: Customers and Content
 Business question: who are our customers, do they come back, and what do they buy?
-<img src="images/03_customers_content.png" alt="Page 3: Customers and content" width="100%">
+![Page 3: Customers and content](images/03_customers_content.png)
 Slicers: Membership tier, Age group, Category
 Cards: Customers, Customers Booked, Repeat %, Bookings per active customer
 Visual	What it shows	SQL question
@@ -436,11 +442,9 @@ psql -d mehfil -f sql/03_business_questions.sql
 ```
 > Load order matters because of foreign keys: `venues` and `events` first, then `customers`, `shows`, `bookings`, `ratings`. `events.csv` stores missing values as the text `NULL`, hence the `NULL 'NULL'` option.
 Part 2: Power BI
-Download `powerbi/Mehfil_Booking_Analytics.pbix` (on GitHub: open the file page and click Download raw file).
-Open it in Power BI Desktop. The data is stored inside the file, so the three pages load without any set-up. The headline cards should read Revenue 182.54M, Total Bookings 118,926 and Repeat % 95.79%.
-To refresh from your own copy of the data: Home > Transform data > Data source settings, point each table to the `data/` folder (or connect to the `mehfil` PostgreSQL database with Get Data > PostgreSQL database), then click Refresh.
-Optional: live web version
-An interactive web version of the three pages is in `docs/`. To publish it: Settings > Pages > Branch `main` > Folder `/docs` > Save.
+Open `powerbi/Mehfil_Booking_Analytics.pbix` in Power BI Desktop.
+If it asks for the data, go to Home > Transform data > Data source settings and point each table to the `data/` folder, or connect to the `mehfil` PostgreSQL database (Get Data > PostgreSQL database).
+Click Refresh. The headline cards should read Revenue 182.54M, Total Bookings 118,926 and Repeat % 95.79%.
 ---
 🛠️ Skills Demonstrated
 `PostgreSQL` · `Joins` · `CTEs` · `Window functions / DISTINCT ON` · `Conditional aggregation (CASE, FILTER)` · `Data validation` · `Power BI` · `DAX measures and calculated columns` · `Data modelling` · `Dashboard design` · `KPI design` · `Business storytelling` · `Stakeholder recommendations`
